@@ -85,22 +85,6 @@ Software engineering student at **IJSE (HDSE)** in Sri Lanka, building full-stac
       </p>
     </td>
     <td width="50%" valign="top">
-      <h3 align="center">🌅 First Light</h3>
-      <p align="center">
-        <a href="https://github.com/kalpanath-selvaraja/first-light">
-          <img src="https://img.shields.io/badge/View-Repository-181717?style=for-the-badge&logo=github&logoColor=white" />
-        </a>
-      </p>
-      <p align="center">Calm, time-of-day-adaptive start page / PWA that nudges you into learning.</p>
-      <p align="center">
-        <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
-        <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" />
-        <img src="https://img.shields.io/badge/PWA-5A0FC8?style=flat-square&logo=pwa&logoColor=white" />
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
       <h3 align="center">🛒 Web POS System</h3>
       <p align="center">
         <a href="https://github.com/kalpanath-selvaraja/Web_POS_system">
@@ -114,7 +98,9 @@ Software engineering student at **IJSE (HDSE)** in Sri Lanka, building full-stac
         <img src="https://img.shields.io/badge/MVC-000000?style=flat-square" />
       </p>
     </td>
-    <td width="50%" valign="top">
+  </tr>
+  <tr>
+	<td width="50%" valign="top">
       <h3 align="center">🏗️ Layered Architecture</h3>
       <p align="center">
         <a href="https://github.com/kalpanath-selvaraja/ITS-1118--Layered-Architecture-Project">
@@ -128,21 +114,20 @@ Software engineering student at **IJSE (HDSE)** in Sri Lanka, building full-stac
         <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" />
       </p>
     </td>
+    <td width="50%" valign="top">
+      <h3 align="center">💻 CLI Stock Management</h3>
+      <p align="center">
+        <a href="https://github.com/kalpanath-selvaraja/ITS1010-CLI-Stock-Management-System">
+          <img src="https://img.shields.io/badge/View-Repository-181717?style=for-the-badge&logo=github&logoColor=white"  />
+        </a>
+      </p>
+      <p align="center">A command-line stock management system for suppliers, categories & items, built in core Java.</p>
+      <p align="center">
+        <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
+      </p>
+    </td>
   </tr>
 </table>
-
----
-
-<!-- CLI Stock Management -->
-<div align="center">
-
-### 💻 CLI Stock Management
-<p>A command-line stock management system for suppliers, categories & items, built in core Java.</p>
-<a href="https://github.com/kalpanath-selvaraja/ITS1010-CLI-Stock-Management-System">
-  <img src="https://img.shields.io/badge/View-Repository-181717?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-
-</div>
 
 ---
 
