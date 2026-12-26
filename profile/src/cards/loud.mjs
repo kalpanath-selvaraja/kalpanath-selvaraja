@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { text, label, sq, pill, enter, at, odometer, ring, cell, shapes, deco, arrow, uid, fmt, sqPath } from "../render/svg.mjs";
 import { width, fit, truncate, wrap } from "../render/fonts.mjs";
 import { LOUD, PAL, R, W, PAD } from "../render/theme.mjs";
-import { persona, ctaIcon } from "./kit.mjs";
+import { persona, ctaIcon, getTotalStars } from "./kit.mjs";
 
 const PORTRAIT_URL = new URL("../../assets/img/portrait.jpg", import.meta.url);
 const PORTRAIT = existsSync(PORTRAIT_URL) ? readFileSync(PORTRAIT_URL).toString("base64") : null;
@@ -34,7 +34,7 @@ export function hero(p) {
   const tl = wrap(p.tagline, "regular", 15, textW, 2);
   tl.forEach((l, i) => (b += enter(text(P, y + i * 21, l, { size: 15, fill: C.sub }))));
   y += (tl.length - 1) * 21 + 22;
-  const rp = pill(0, 0, p.heroRole, { f: "semibold", size: 12.5, h: 30, upper: false, padX: 14, fill: "#1B2B42", color: C.fg, stroke: "#2E4260" });
+  const rp = pill(0, 0, p.heroRole, { f: "semibold", size: 12.5, h: 30, upper: false, padX: 14, fill: C.pillBg, color: C.fg, stroke: C.pillStroke });
   b += enter(rp.markup, "in", P, y);
 
   // meta line on the bottom margin
@@ -89,14 +89,41 @@ export function stats(s) {
     b += at(sq(bx, cy0 + chH - bh, bw, bh, { r: Math.min(R.chip, bw / 2), fill: peak ? PAL.paper : PAL.ink, opacity: peak ? 1 : 0.2 }), "gr", 0.55 + i * 0.04);
     b += text(bx + bw / 2, cy0 + chH + 16, "JFMAMJJASOND"[Number(m.slice(5)) - 1], { f: "mono", size: 9, fill: peak ? C.fg : C.sub, anchor: "middle" });
   });
-  const items = [["Commits", a.commits], ["Pull requests", a.prs], ["Stars earned", s.stars], ["Public repos", s.publicRepos], ["Followers", s.followers], ["Active days", s.recent.activeDays]];
-  items.forEach(([lab, v], i) => {
-    const cx = P + (i % 3) * (tw + G), cy = gy + Math.floor(i / 3) * (th + G);
+  const totalStars = getTotalStars(s);
+  const items = [
+    ["Commits", a.commits],
+    ["Pull requests", a.prs],
+  ];
+  if (totalStars >= 5) {
+    items.push(["Stars earned", totalStars]);
+  }
+  items.push(["Public repos", s.publicRepos]);
+  items.push(["Followers", s.followers]);
+  items.push(["Active days", s.recent.activeDays]);
+
+  const rowWidth = w - P * 2;
+  const colsTop = 3;
+  let idx = 0;
+  for (const item of items) {
+    const lab = item[0];
+    const v = item[1];
+    let row = 0;
+    let col = idx;
+    let colsInRow = colsTop;
+    if (idx >= colsTop) {
+      row = 1;
+      col = idx - colsTop;
+      colsInRow = items.length - colsTop;
+    }
+    const tw = (rowWidth - G * (colsInRow - 1)) / colsInRow;
+    const cx = P + col * (tw + G);
+    const cy = gy + row * (th + G);
     let c = sq(0, 0, tw, th, { fill: PAL.ink, opacity: 0.1 });
     c += label(14, 25, lab, { fill: C.sub, size: 9.5 });
-    c += odometer(13, th - 18, fmt(v), { size: fit(fmt(v), "display", 30, tw - 26), fill: C.fg, delay: 0.5 + i * 0.06 });
+    c += odometer(13, th - 18, fmt(v), { size: fit(fmt(v), "display", 30, tw - 26), fill: C.fg, delay: 0.5 + idx * 0.06 });
     b += enter(c, "in", cx, cy);
-  });
+    idx += 1;
+  }
   const decor =
     deco(shapes.blob(w - 30, 50, 130, PAL.sand, 0.6), "fd", 0) +
     deco(shapes.rings(w - 30, 40, 40, PAL.ink, 5, 18, 1.3, 0.16), "sp", 0.15) +
@@ -117,7 +144,7 @@ export function activity(s) {
   b += enter(text(P + nw + 8, base - 20, "in a row.", { f: "display-semi", size: 20, fill: C.sub }));
 
   const pct = s.recent.activeDays / 365, rr = 42, rcx = w - P - rr - 5, rcy = P + 62;
-  b += enter(ring(rcx, rcy, rr, pct, { color: PAL.ink, track: "#6DB9BD", sw: 10, delay: 0.45 }) +
+  b += enter(ring(rcx, rcy, rr, pct, { color: PAL.ink, track: C.ringTrack, sw: 10, delay: 0.45 }) +
     text(rcx, rcy + 7, `${Math.round(pct * 100)}%`, { f: "display", size: 21, fill: C.fg, anchor: "middle" }) +
     label(rcx, rcy + rr + 22, "days active", { fill: C.sub, size: 9.5, anchor: "middle" }), "pp");
 
@@ -169,19 +196,30 @@ export function languages(s) {
 
   const ly = h - P, by = ly - 44, bw = w - P * 2;
   let x = P;
-  segs.forEach((l, i) => {
+  for (let i = 0; i < segs.length; i++) {
+    const l = segs[i];
     const sw = Math.max(2, l.pct * bw - (i < segs.length - 1 ? 3 : 0));
-    b += at(sq(x, by, sw, 16, { r: i === 0 || i === segs.length - 1 ? "pill" : 3, fill: colors[i] }), "sw", 0.4 + i * 0.08);
+    let segR = Math.min(3, R.chip);
+    if (i === 0 || i === segs.length - 1) {
+      if (R.chip === 0) {
+        segR = 0;
+      } else {
+        segR = "pill";
+      }
+    }
+    b += at(sq(x, by, sw, 16, { r: segR, fill: colors[i] }), "sw", 0.4 + i * 0.08);
     x += l.pct * bw;
-  });
+  }
   let lx = P;
-  segs.forEach((l, i) => {
+  const swatchR = Math.min(3, R.chip);
+  for (let i = 0; i < segs.length; i++) {
+    const l = segs[i];
     const pc = `${Math.round(l.pct * 100)}%`, iw = 18 + width(l.name, "semibold", 13.5) + 6 + width(pc, "mono", 10.5) + 22;
-    if (lx + iw - 22 > w - P) return;
-    b += enter(sq(lx, ly - 10, 11, 11, { r: 3, fill: colors[i] }) + text(lx + 18, ly, l.name, { f: "semibold", size: 13.5, fill: C.fg }) +
+    if (lx + iw - 22 > w - P) break;
+    b += enter(sq(lx, ly - 10, 11, 11, { r: swatchR, fill: colors[i] }) + text(lx + 18, ly, l.name, { f: "semibold", size: 13.5, fill: C.fg }) +
       text(lx + 18 + width(l.name, "semibold", 13.5) + 6, ly, pc, { f: "mono", size: 10.5, fill: C.sub }), "fd");
     lx += iw;
-  });
+  }
   const decor =
     deco(shapes.circle(w - 90, 18, 92, PAL.coral), "pp", 0.15) +
     deco(shapes.capsule(w - 250, 92, 150, 40, -24, PAL.sand), "sp", 0.3) +
@@ -233,7 +271,7 @@ export function oss(s) {
   let b = enter(label(P, P + EB, "Open source · pull requests", { fill: C.sub }));
   const size = 96, base = P + 26 + size * 0.74;
   const rr = 46, rcx = w - P - rr - 6, rcy = P + 60, pct = pr.total ? pr.merged / pr.total : 0;
-  b += enter(ring(rcx, rcy, rr, pct, { color: PAL.coral, track: "#E2DDD2", sw: 12 }) +
+  b += enter(ring(rcx, rcy, rr, pct, { color: PAL.coral, track: C.ringTrack, sw: 12 }) +
     text(rcx, rcy + 8, `${Math.round(pct * 100)}%`, { f: "display", size: 23, fill: C.fg, anchor: "middle" }) +
     label(rcx, rcy + rr + 24, "merged", { fill: C.sub, size: 9.5, anchor: "middle" }), "pp");
   b += enter(odometer(P - 4, base, fmt(pr.merged), { size, fill: C.fg, delay: 0.25 }));
@@ -283,7 +321,7 @@ export function lab(p) {
   b += `<path d="M${P + tw / 2} ${lineY}H${w - P - tw / 2}" stroke="${C.accent}" stroke-width="2" stroke-dasharray="1" pathLength="1" class="ln" style="animation-delay:.6s" stroke-opacity=".7"/>`;
   L.steps.forEach((st, i) => {
     const x = P + i * (tw + G);
-    let c = sq(0, 0, tw, th, { fill: "#0A2C33", stroke: "#2C5A63" });
+    let c = sq(0, 0, tw, th, { fill: C.tileBg, stroke: C.tileStroke });
     c += `<circle cx="${tw - 18}" cy="18" r="9" fill="${i === n - 1 ? C.accent : "none"}" stroke="${C.accent}" stroke-width="1.6"/>` + text(tw - 18, 22, i + 1, { f: "mono", size: 10, fill: i === n - 1 ? PAL.ink : C.accent, anchor: "middle" });
     c += label(14, 26, st.k, { fill: C.accent, size: 9.5 });
     c += text(14, 56, truncate(st.v, "semibold", 14.5, tw - 28), { f: "semibold", size: 14.5, fill: C.fg });
@@ -309,7 +347,7 @@ export function footer(p) {
   b += enter(text(P - 4, y1 + s * 0.95, f.line2, { f: "display", size: s, fill: C.accent }));
   b += enter(text(P, h - P - 22, truncate(f.sub, "regular", 14, 560), { size: 14, fill: C.sub }), "fd");
   b += enter(text(P, h - P, `${p.email}  ·  ${p.website.replace(/^https?:\/\/(www\.)?/, "")}`, { f: "mono", size: 12, fill: C.sub }), "fd");
-  b += enter(text(w - P, h - P, "Generated with profile-cards", { f: "mono", size: 10.5, fill: "#7F8DA0", anchor: "end" }), "fd");
+  b += enter(text(w - P, h - P, "Generated with profile-cards", { f: "mono", size: 10.5, fill: C.muted, anchor: "end" }), "fd");
   const decor =
     deco(shapes.blob(w - 130, 120, 170, PAL.navy, 0.9), "fd", 0) +
     deco(shapes.circle(w - 120, 118, 80, PAL.teal), "pp", 0.2, true) +

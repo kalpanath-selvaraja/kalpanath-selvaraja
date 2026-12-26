@@ -11,11 +11,12 @@ import { collect } from "./fetch.mjs";
 import { loadStackIcons } from "./icons.mjs";
 import * as L from "./cards/loud.mjs";
 import * as C from "./cards/calm.mjs";
-import { slug } from "./cards/kit.mjs";
+import { slug, getTotalStars } from "./cards/kit.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(ROOT, "dist", "cards");
-const SNAP = join(ROOT, "data", "stats.json");
+const OUT = process.env.CARDS_OUT_DIR || join(ROOT, "dist", "cards");
+const SNAP = process.env.STATS_FILE || join(ROOT, "data", "stats.json");
+const SKIP_README = process.env.SKIP_README === "1";
 const BUDGET = 200 * 1024;
 const OFFLINE = process.argv.includes("--offline");
 // --local writes a README that points at dist/cards (for previewing before cards are published).
@@ -36,10 +37,16 @@ if (!s) throw new Error("no data: run without --offline first");
 
 const icons = await loadStackIcons([...new Set(p.stack.flatMap((g) => g.icons))], { offline: OFFLINE });
 
+const totalStars = getTotalStars(s);
+
 // Tile registry, in README order. `group` is what the template places; `draw(theme)` returns a card spec.
 const tiles = [
   { key: "hero", href: p.website, alt: `${p.name}, ${p.headline}`, draw: () => L.hero(p) },
-  { key: "stars", href: `https://github.com/${p.handle}?tab=repositories&sort=stargazers`, alt: "GitHub stars earned", draw: C.stars(p, s) },
+];
+if (totalStars >= 5) {
+  tiles.push({ key: "stars", href: `https://github.com/${p.handle}?tab=repositories&sort=stargazers`, alt: "GitHub stars earned", draw: C.stars(p, s) });
+}
+tiles.push(
   { key: "stats", group: "numbers", slot: "half", href: `https://github.com/${p.handle}`, alt: "GitHub contribution stats", draw: () => L.stats(s) },
   { key: "activity", group: "numbers", slot: "half", href: `https://github.com/${p.handle}`, alt: "Contribution streak and activity", draw: () => L.activity(s) },
   { key: "languages", href: `https://github.com/${p.handle}?tab=repositories`, alt: "Top languages", draw: () => L.languages(s) },
@@ -70,7 +77,7 @@ const tiles = [
     const slot = p.footer.cta.length % 4 === 0 ? "quarter" : "third";
     return { key: `cta-${c.id}`, group: "cta", slot, href: c.url, alt: c.label, draw: () => L.cta(c, slot) };
   }),
-];
+);
 
 mkdirSync(OUT, { recursive: true });
 const written = new Set();
@@ -110,6 +117,10 @@ let readme = readFileSync(join(ROOT, "templates", "README.md"), "utf8").replace(
 });
 const orphans = tiles.filter((t) => !used.has(t));
 if (orphans.length) throw new Error(`tiles missing from templates/README.md: ${orphans.map((t) => t.key).join(", ")}`);
-readme = readme.replace(/\{\{handle\}\}/g, p.handle);
-writeFileSync(join(ROOT, "..", "README.md"), readme);
-console.log(`${written.size} SVGs, ${tiles.length} tiles → README.md`);
+if (!SKIP_README) {
+  readme = readme.replace(/\{\{handle\}\}/g, p.handle);
+  writeFileSync(join(ROOT, "..", "README.md"), readme);
+  console.log(`${written.size} SVGs, ${tiles.length} tiles → README.md`);
+} else {
+  console.log(`${written.size} SVGs, ${tiles.length} tiles → ${OUT}`);
+}

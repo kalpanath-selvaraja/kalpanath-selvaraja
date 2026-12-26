@@ -6,6 +6,13 @@ const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct
 export const fmtDate = (iso) => (iso ? `${Number(iso.slice(8, 10))} ${MON[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}` : "");
 export const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 
+export function getTotalStars(s) {
+  if (s && typeof s.stars === "number") {
+    return s.stars;
+  }
+  return 0;
+}
+
 // A one-line "coding personality" derived from the year's calendar.
 export function persona(s) {
   const active = s.recent.activeDays, ratio = active / 365;

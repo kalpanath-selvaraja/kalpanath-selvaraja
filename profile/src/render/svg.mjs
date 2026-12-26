@@ -23,6 +23,9 @@ export const label = (x, y, str, o = {}) => text(x, y, String(str).toUpperCase()
 // ---------- smooth-corner rectangle. Each corner is one cubic that starts 1.28·r from the
 // corner with handles pulled in close, so curvature ramps up gradually instead of a circular arc.
 export function sqPath(x, y, w, h, r) {
+  if (r <= 0) {
+    return `M${n(x)} ${n(y)}H${n(x + w)}V${n(y + h)}H${n(x)}Z`;
+  }
   if (r >= Math.min(w, h) / 2 - 0.01) {
     const c = Math.min(w, h) / 2;
     return w >= h
@@ -134,7 +137,7 @@ export const shapes = {
     return `<path d="${d}" stroke="${color}" stroke-width="${r * 2}" stroke-linecap="round" stroke-opacity="${o}"/>`;
   },
   capsule: (cx, cy, w, h, angle, color) => `<g transform="rotate(${angle} ${n(cx)} ${n(cy)})">${sq(cx - w / 2, cy - h / 2, w, h, { r: "pill", fill: color })}</g>`,
-  block: (cx, cy, s, angle, color, r = R.tile + 6) => `<g transform="rotate(${angle} ${n(cx)} ${n(cy)})">${sq(cx - s / 2, cy - s / 2, s, s, { r, fill: color })}</g>`,
+  block: (cx, cy, s, angle, color, r = R.tile === 0 ? 0 : R.tile + 6) => `<g transform="rotate(${angle} ${n(cx)} ${n(cy)})">${sq(cx - s / 2, cy - s / 2, s, s, { r, fill: color })}</g>`,
   grain(w, h, o = 0.06) {
     const id = uid("gr");
     return `<filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.25 -0.28"/></filter><rect width="${w}" height="${h}" filter="url(#${id})" opacity="${o}"/>`;

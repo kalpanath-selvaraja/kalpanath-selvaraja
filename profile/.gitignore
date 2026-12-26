@@ -1,5 +1,4 @@
 node_modules/
-# generated: keep dist/cards/ tracked for local README hosting
-dist/*
-!dist/cards/
+# generated: published to the profile-cards gist by the workflow
+dist/
 data/stats.json

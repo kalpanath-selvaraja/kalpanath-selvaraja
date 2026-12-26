@@ -136,7 +136,7 @@ export function education(p) {
 const pillarIcon = (group, ink, acc) => {
   if (group === "ai") {
     const hs = [12, 20, 16, 28, 24, 36];
-    return hs.map((hh, i) => sq(i * 8, 38 - hh, 5, hh, { r: 2, fill: i === 5 ? acc : ink, opacity: i === 5 ? 1 : 0.35 })).join("") +
+    return hs.map((hh, i) => sq(i * 8, 38 - hh, 5, hh, { r: Math.min(2, R.chip), fill: i === 5 ? acc : ink, opacity: i === 5 ? 1 : 0.35 })).join("") +
       `<path d="M1 26L9 18L17 21L25 9L33 12L41 1" fill="none" stroke="${acc}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
   if (group === "int") {
@@ -145,7 +145,7 @@ const pillarIcon = (group, ink, acc) => {
       N.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="4.6" fill="${i === 5 ? acc : "none"}" stroke="${i === 5 ? acc : ink}" stroke-width="1.8"/>`).join("");
   }
   return `<path d="M4 19H44" stroke="${ink}" stroke-width="1.6" stroke-opacity=".45"/>` +
-    [0, 16, 32].map((x, i) => sq(x, 11, 14, 16, { r: 4, fill: i === 2 ? acc : "none", stroke: i === 2 ? acc : ink, sw: 1.8 })).join("") +
+    [0, 16, 32].map((x, i) => sq(x, 11, 14, 16, { r: Math.min(4, R.chip), fill: i === 2 ? acc : "none", stroke: i === 2 ? acc : ink, sw: 1.8 })).join("") +
     `<path d="M2 34q22 9 44 0" fill="none" stroke="${ink}" stroke-width="1.6" stroke-opacity=".45" stroke-dasharray="3 3"/>`;
 };
 
@@ -159,7 +159,7 @@ export function pillar(pl) {
     let y = P + 102 + tl.length * 26 + 10;
     for (const pt of pl.points) {
       const ls = wrap(pt, "regular", 13, w - P * 2 - 18, 2);
-      b += enter(sq(P, y - 9, 8, 8, { r: 2.5, fill: shape }) + ls.map((l, i) => text(P + 18, y + i * 17, l, { size: 13, fill: t.muted })).join(""));
+      b += enter(sq(P, y - 9, 8, 8, { r: Math.min(2.5, R.chip), fill: shape }) + ls.map((l, i) => text(P + 18, y + i * 17, l, { size: 13, fill: t.muted })).join(""));
       y += ls.length * 17 + 8;
     }
     b += `<path d="M${P} ${h - P - 22}H${w - P}" stroke="${t.stroke}"/>`;
@@ -175,7 +175,8 @@ export function pillar(pl) {
 export function project(pr, i, live) {
   return (t) => {
     const w = W.third, h = 236, P = PAD.third, c = CYCLE[i % CYCLE.length], on = c.ink ? PAL.ink : PAL.paper, BI = 10, BH = 96;
-    let b = enter(sq(BI, BI, w - BI * 2, BH, { r: R.card - BI, fill: c.bg }), "fd");
+    const bandR = Math.max(0, R.card - BI);
+    let b = enter(sq(BI, BI, w - BI * 2, BH, { r: bandR, fill: c.bg }), "fd");
     const band = [
       shapes.circle(w - 46, 26, 50, PAL.paper, 0.25), shapes.rings(w - 30, BI + BH, 30, on, 3, 12, 1.4, 0.3),
       shapes.squiggle(w - 150, 86, 110, 6, on, 4, 3, 0.35), shapes.dots(w - 128, 32, 6, 3, 12, on, 1.8, 0.35),

@@ -1,7 +1,4 @@
-// Design tokens. Two kinds of card alternate down the page:
-//   LOUD  – one saturated signature colour, identical in light and dark (written once, no <picture>)
-//   CALM  – neutral surface that follows the GitHub theme, carrying one accent from its group
-// Palette is the original profile theme (navy, cream, coral, teal, sand) pushed to full saturation.
+// Design tokens: "midnight-aurora" palette with baseline-34 concentric corner radii.
 
 // Concentric corner radii: inner = outer − inset, so nested curves share a centre.
 export const R = { card: 34, pad: 20, inset: 8, cell: 2 };
@@ -16,59 +13,60 @@ export const W = Object.fromEntries(Object.entries(SLOT).map(([k, v]) => [k, v -
 // One content inset per card width. Every text edge, tile grid and chart inside a card snaps to it.
 export const PAD = { hero: 40, full: 32, half: 28, third: 24, quarter: 16 };
 
+// Midnight Aurora palette (Hybrid Emerald + Cobalt + Indigo on Midnight Slate).
 export const PAL = {
-  ink: "#0E1A2B",
-  paper: "#F4F2ED",
-  navy: "#1E3A5F",
-  coral: "#F0565C",
-  teal: "#8ED3D6",
-  sand: "#FFD27A",
-  sky: "#C9E7E9",
-  blush: "#FFB4A8",
-  deep: "#0F3D46",
+  ink: "#0B1120",
+  paper: "#F4F6FB",
+  navy: "#1E3A8A",
+  coral: "#34D399",
+  teal: "#60A5FA",
+  sand: "#818CF8",
+  sky: "#93C5FD",
+  blush: "#A7F3D0",
+  deep: "#0F2933",
 };
 
-// fg = main text, sub = secondary text (≥4.5:1 on bg), accent = highlight shapes/marks.
+// Loud cards: one saturated signature colour each, identical in light and dark mode.
 export const LOUD = {
-  hero: { bg: PAL.ink, fg: PAL.paper, sub: "#B9C4D2", accent: PAL.coral, alt: PAL.teal },
-  stats: { bg: PAL.coral, fg: PAL.ink, sub: "#3A1014", accent: PAL.paper, alt: PAL.sand },
-  activity: { bg: PAL.teal, fg: PAL.ink, sub: "#123F45", accent: PAL.coral, alt: PAL.paper },
-  languages: { bg: PAL.navy, fg: PAL.paper, sub: "#C9D6E6", accent: PAL.sand, alt: PAL.coral },
-  years: { bg: PAL.sand, fg: PAL.ink, sub: "#4A3410", accent: PAL.coral, alt: PAL.navy },
-  oss: { bg: PAL.paper, fg: PAL.ink, sub: "#465163", accent: PAL.coral, alt: PAL.teal },
-  lab: { bg: PAL.deep, fg: PAL.paper, sub: "#B8D3D6", accent: PAL.sand, alt: PAL.teal },
-  footer: { bg: PAL.ink, fg: PAL.paper, sub: "#B9C4D2", accent: PAL.coral, alt: PAL.teal },
+  hero: { bg: "#0B1120", fg: "#F4F6FB", sub: "#CBD5E1", accent: "#34D399", alt: "#818CF8", pillBg: "#1E293B", pillStroke: "#334155" },
+  stats: { bg: "#2563EB", fg: "#F8FAFC", sub: "#EFF6FF", accent: "#6EE7B7", alt: "#93C5FD" },
+  activity: { bg: "#10B981", fg: "#0B1120", sub: "#022C22", accent: "#1E3A8A", alt: "#F4F6FB", ringTrack: "#059669" },
+  languages: { bg: "#312E81", fg: "#F8FAFC", sub: "#E0E7FF", accent: "#60A5FA", alt: "#34D399" },
+  years: { bg: "#E0E7FF", fg: "#0B1120", sub: "#312E81", accent: "#065F46", alt: "#1E3A8A" },
+  oss: { bg: "#F4F6FB", fg: "#0B1120", sub: "#334155", accent: "#4F46E5", alt: "#10B981", ringTrack: "#CBD5E1" },
+  lab: { bg: "#0F2933", fg: "#F4F6FB", sub: "#CBD5E1", accent: "#6EE7B7", alt: "#818CF8", tileBg: "#0B1120", tileStroke: "#1E4B5A" },
+  footer: { bg: "#0B1120", fg: "#F4F6FB", sub: "#CBD5E1", accent: "#60A5FA", alt: "#34D399", muted: "#94A3B8" },
 };
 
 export const THEMES = {
-  light: { name: "light", surface: "#F7F6F2", stroke: "#E4E0D6", tile: "#FFFFFF", text: PAL.ink, muted: "#455162", faint: "#677284", track: "#E7E3DA" },
-  dark: { name: "dark", surface: "#111B2A", stroke: "#22324A", tile: "#18263A", text: PAL.paper, muted: "#B3BECC", faint: "#8E9DB2", track: "#22324A" },
+  light: { name: "light", surface: "#F4F6FB", stroke: "#CBD5E1", tile: "#FFFFFF", text: "#0B1120", muted: "#334155", faint: "#475569", track: "#E2E8F0" },
+  dark: { name: "dark", surface: "#0F172A", stroke: "#1E293B", tile: "#17223B", text: "#F4F6FB", muted: "#CBD5E1", faint: "#94A3B8", track: "#1E293B" },
 };
 
-// Calm-card accents. `shape` is decorative; light/dark are text-safe tones for each theme.
+// Calm-card accents: emerald (#065F46 / #34D399), cobalt (#1D4ED8 / #60A5FA), indigo (#4338CA / #818CF8).
 export const GROUP = {
-  ai: { shape: PAL.teal, light: "#1C7177", dark: PAL.teal },
-  int: { shape: PAL.sand, light: "#8F5B00", dark: PAL.sand },
-  ops: { shape: PAL.coral, light: "#C4343B", dark: PAL.coral },
-  now: { shape: PAL.coral, light: "#C4343B", dark: PAL.coral },
-  projects: { shape: PAL.coral, light: "#C4343B", dark: PAL.coral },
-  shipped: { shape: PAL.teal, light: "#1C7177", dark: PAL.teal },
-  writing: { shape: PAL.sand, light: "#8F5B00", dark: PAL.sand },
-  packages: { shape: PAL.teal, light: "#1C7177", dark: PAL.teal },
-  stack: { shape: PAL.coral, light: "#C4343B", dark: PAL.coral },
-  connect: { shape: PAL.teal, light: "#1C7177", dark: PAL.teal },
-  experience: { shape: PAL.coral, light: "#C4343B", dark: PAL.coral },
-  education: { shape: PAL.teal, light: "#1C7177", dark: PAL.teal },
-  stars: { shape: PAL.sand, light: "#8F5B00", dark: PAL.sand },
+  ai: { shape: "#10B981", light: "#065F46", dark: "#34D399" },
+  int: { shape: "#2563EB", light: "#1D4ED8", dark: "#60A5FA" },
+  ops: { shape: "#6366F1", light: "#4338CA", dark: "#818CF8" },
+  now: { shape: "#6366F1", light: "#4338CA", dark: "#818CF8" },
+  projects: { shape: "#6366F1", light: "#4338CA", dark: "#818CF8" },
+  shipped: { shape: "#10B981", light: "#065F46", dark: "#34D399" },
+  writing: { shape: "#2563EB", light: "#1D4ED8", dark: "#60A5FA" },
+  packages: { shape: "#10B981", light: "#065F46", dark: "#34D399" },
+  stack: { shape: "#6366F1", light: "#4338CA", dark: "#818CF8" },
+  connect: { shape: "#10B981", light: "#065F46", dark: "#34D399" },
+  experience: { shape: "#6366F1", light: "#4338CA", dark: "#818CF8" },
+  education: { shape: "#10B981", light: "#065F46", dark: "#34D399" },
+  stars: { shape: "#2563EB", light: "#1D4ED8", dark: "#60A5FA" },
 };
 export const accent = (group, t) => GROUP[group][t.name];
 
 // Band colours for per-item tiles; `ink` says whether dark text reads on it.
 export const CYCLE = [
-  { bg: PAL.coral, ink: true },
-  { bg: PAL.teal, ink: true },
-  { bg: PAL.sand, ink: true },
-  { bg: PAL.navy, ink: false },
-  { bg: PAL.blush, ink: true },
-  { bg: PAL.sky, ink: true },
+  { bg: "#2563EB", ink: false },
+  { bg: "#10B981", ink: true },
+  { bg: "#312E81", ink: false },
+  { bg: "#E0E7FF", ink: true },
+  { bg: "#0F2933", ink: false },
+  { bg: "#93C5FD", ink: true },
 ];
