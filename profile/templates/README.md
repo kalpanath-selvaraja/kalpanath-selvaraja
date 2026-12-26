@@ -1,4 +1,4 @@
-<!-- Profile card generator structure inspired by Yasas Banuka (used with permission) -->
+<!-- Profile card generator structure inspired by Yasas Banuka (https://github.com/yasasbanukaofficial), used with permission -->
 <div align="center"><!-- tiles: hero --></div>
 
 <div align="center"><!-- tiles: stars --><!-- tiles: lab --><!-- tiles: pillars --><!-- tiles: h-projects --><!-- tiles: projects --><!-- tiles: now --><!-- tiles: numbers --><!-- tiles: languages --><!-- tiles: history --><!-- tiles: career --><!-- tiles: h-shipped --><!-- tiles: shipped --><!-- tiles: stack --></div>
@@ -13,3 +13,5 @@
 </details>
 
 <div align="center"><!-- tiles: footer --><!-- tiles: cta --></div>
+
+<sub>Card generator inspired by [Yasas Banuka](https://github.com/yasasbanukaofficial), used with permission.</sub>

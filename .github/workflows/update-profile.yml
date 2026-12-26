@@ -1,0 +1,107 @@
+name: Update profile cards
+
+on:
+  schedule:
+    # Run once daily (00:17 UTC)
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "profile/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: profile/package-lock.json
+
+      - name: Checkout secret gist
+        env:
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          if [ -z "$PROFILE_TOKEN" ]; then
+            echo "::error::Missing secrets.PROFILE_TOKEN (needs repo, read:user, and gist scopes)."
+            exit 1
+          fi
+          GIST_ID="$(node -e '
+            const fs = require("node:fs");
+            const p = JSON.parse(fs.readFileSync("profile/data/profile.json", "utf8"));
+            const m = String(p.cardsBase || "").match(/^https:\/\/gist\.githubusercontent\.com\/[^/]+\/([0-9a-f]+)\/raw$/);
+            if (!m) { console.error("Invalid cardsBase URL in profile/data/profile.json"); process.exit(1); }
+            console.log(m[1]);
+          ')"
+          echo "GIST_DIR=$RUNNER_TEMP/gist" >> "$GITHUB_ENV"
+          git clone "https://x-access-token:${PROFILE_TOKEN}@gist.github.com/${GIST_ID}.git" "$RUNNER_TEMP/gist"
+
+      - name: Restore previous stats.json snapshot
+        run: |
+          if [ -f "$GIST_DIR/stats.json" ]; then
+            mkdir -p profile/data
+            cp "$GIST_DIR/stats.json" profile/data/stats.json
+          fi
+
+      - name: Install dependencies and generate cards
+        working-directory: profile
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          npm ci
+          node src/index.mjs
+
+      - name: Publish SVGs and stats.json to gist
+        run: |
+          # Remove stale SVG files no longer produced by the generator
+          for f in "$GIST_DIR"/*.svg; do
+            [ -e "$f" ] || continue
+            base="$(basename "$f")"
+            if [ ! -f "profile/dist/cards/$base" ]; then
+              rm -f "$f"
+            fi
+          done
+
+          # Copy newly generated SVGs and updated snapshot
+          cp profile/dist/cards/*.svg "$GIST_DIR/"
+          if [ -f profile/data/stats.json ]; then
+            cp profile/data/stats.json "$GIST_DIR/stats.json"
+          fi
+
+          cd "$GIST_DIR"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if [ -n "$(git status --porcelain)" ]; then
+            git commit -m "Update profile cards"
+            git push
+          else
+            echo "No gist changes to push."
+          fi
+
+      - name: Commit root README.md if changed
+        run: |
+          if [ -n "$(git status --porcelain -- README.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "Update profile README"
+            git push
+          else
+            echo "README.md unchanged; skipping commit."
+          fi

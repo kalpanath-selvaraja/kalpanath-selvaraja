@@ -40,3 +40,7 @@ node src/index.mjs --offline                        # render from data/stats.jso
   run never changes it; it is only committed after you edit `profile/` yourself. Use `--local` to write a
   README that points at `dist/cards/` for local previews. The workflow's `PROFILE_TOKEN` needs the
   `repo`, `read:user` and `gist` scopes.
+
+## Credits
+
+This profile card generator structure was adapted with permission from [Yasas Banuka](https://github.com/yasasbanukaofficial/yasasbanukaofficial).
