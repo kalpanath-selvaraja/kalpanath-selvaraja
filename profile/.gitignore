@@ -1,0 +1,5 @@
+node_modules/
+# generated: keep dist/cards/ tracked for local README hosting
+dist/*
+!dist/cards/
+data/stats.json

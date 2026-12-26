@@ -1,141 +1,15 @@
-<!-- Header -->
-<div align="center">
+<!-- Profile card generator structure inspired by Yasas Banuka (used with permission) -->
+<div align="center"><a href="https://github.com/kalpanath-selvaraja"><img src="profile/dist/cards/hero.svg" width="100%" alt="Kalpanath Selvaraja, Full-Stack, Mobile &amp; Agentic AI"></a></div>
 
-<!-- Typing SVG -->
-<!-- <a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&pause=1000&color=F7B500&center=true&vCenter=true&random=false&width=600&height=70&lines=Hi+there+%F0%9F%91%8B+I'm+Kalpanath;Software+Engineering+Student;Full-Stack+Developer;Building+things+with+Java+%26+React" alt="Typing SVG" />
-</a> -->
+<div align="center"><a href="https://github.com/kalpanath-selvaraja?tab=repositories&amp;sort=stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/stars-dark.svg"><img src="profile/dist/cards/stars-light.svg" width="100%" alt="GitHub stars earned"></picture></a><img src="profile/dist/cards/lab.svg" width="100%" alt="From backend APIs to Agentic AI End-to-end engineering across web, mobile, and intelligent workflows."><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/pillar-ops-dark.svg"><img src="profile/dist/cards/pillar-ops-light.svg" width="33.33%" alt="01 · Web: Full-Stack Web"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/pillar-int-dark.svg"><img src="profile/dist/cards/pillar-int-light.svg" width="33.33%" alt="02 · Mobile: Cross-Platform Mobile"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/pillar-ai-dark.svg"><img src="profile/dist/cards/pillar-ai-light.svg" width="33.33%" alt="03 · AI: Agentic AI"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/h-projects-dark.svg"><img src="profile/dist/cards/h-projects-light.svg" width="100%" alt="Featured projects"></picture><a href="https://github.com/kalpanath-selvaraja/freshkeep-app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/project-freshkeep-app-dark.svg"><img src="profile/dist/cards/project-freshkeep-app-light.svg" width="33.33%" alt="FreshKeep: Cross-platform mobile pantry and expiration-tracking app built with Expo Router, TypeScript, Firebase &amp; Zod."></picture></a><a href="https://github.com/kalpanath-selvaraja/TuteLedger"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/project-tuteledger-dark.svg"><img src="profile/dist/cards/project-tuteledger-light.svg" width="33.33%" alt="TuteLedger: Full-stack student and class fee management web app with React, TypeScript, Tailwind CSS, Node.js &amp; Express."></picture></a><a href="https://github.com/kalpanath-selvaraja/COD_Link"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/project-cod-link-dark.svg"><img src="profile/dist/cards/project-cod-link-light.svg" width="33.33%" alt="CODLink: Cash-on-delivery parcel network &amp; reconciliation web app with JWT auth and Gemini AI chatbot."></picture></a><a href="https://github.com/kalpanath-selvaraja/ITS-1118--Layered-Architecture-Project"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/project-its-1118-layered-architecture-project-dark.svg"><img src="profile/dist/cards/project-its-1118-layered-architecture-project-light.svg" width="33.33%" alt="Layered Inventory: Desktop inventory management system built with Java, JavaFX, MySQL &amp; JasperReports."></picture></a><a href="https://github.com/kalpanath-selvaraja/Web_POS_system"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/project-web-pos-system-dark.svg"><img src="profile/dist/cards/project-web-pos-system-light.svg" width="33.33%" alt="Web POS System: Browser-based MVC point-of-sale application for customers, items, and orders."></picture></a><a href="https://github.com/kalpanath-selvaraja?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/now-dark.svg"><img src="profile/dist/cards/now-light.svg" width="100%" alt="What I'm doing now"></picture></a><a href="https://github.com/kalpanath-selvaraja"><img src="profile/dist/cards/stats.svg" width="50%" alt="GitHub contribution stats"></a><a href="https://github.com/kalpanath-selvaraja"><img src="profile/dist/cards/activity.svg" width="50%" alt="Contribution streak and activity"></a><a href="https://github.com/kalpanath-selvaraja?tab=repositories"><img src="profile/dist/cards/languages.svg" width="100%" alt="Top languages"></a><a href="https://github.com/kalpanath-selvaraja"><img src="profile/dist/cards/years.svg" width="50%" alt="Contributions per year"></a><a href="https://github.com/pulls?q=is%3Apr+author%3Akalpanath-selvaraja+is%3Apublic"><img src="profile/dist/cards/oss.svg" width="50%" alt="Open source pull requests"></a><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/experience-dark.svg"><img src="profile/dist/cards/experience-light.svg" width="50%" alt="Focus &amp; Track: Full-Stack &amp; Mobile Track"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/education-dark.svg"><img src="profile/dist/cards/education-light.svg" width="50%" alt="Education: HDSE (4th Sem) · BSc (Hons) in Computer Science Candidate"></picture><a href="https://github.com/kalpanath-selvaraja?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/h-shipped-dark.svg"><img src="profile/dist/cards/h-shipped-light.svg" width="100%" alt="Recently shipped"></picture></a><a href="https://github.com/kalpanath-selvaraja?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/repo-1-dark.svg"><img src="profile/dist/cards/repo-1-light.svg" width="33.33%" alt="Recently shipped repository 1"></picture></a><a href="https://github.com/kalpanath-selvaraja?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/repo-2-dark.svg"><img src="profile/dist/cards/repo-2-light.svg" width="33.33%" alt="Recently shipped repository 2"></picture></a><a href="https://github.com/kalpanath-selvaraja?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/repo-3-dark.svg"><img src="profile/dist/cards/repo-3-light.svg" width="33.33%" alt="Recently shipped repository 3"></picture></a><a href="https://github.com/kalpanath-selvaraja?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/repo-4-dark.svg"><img src="profile/dist/cards/repo-4-light.svg" width="33.33%" alt="Recently shipped repository 4"></picture></a><a href="https://github.com/kalpanath-selvaraja?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/repo-5-dark.svg"><img src="profile/dist/cards/repo-5-light.svg" width="33.33%" alt="Recently shipped repository 5"></picture></a><a href="https://github.com/kalpanath-selvaraja?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/repo-6-dark.svg"><img src="profile/dist/cards/repo-6-light.svg" width="33.33%" alt="Recently shipped repository 6"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="profile/dist/cards/stack-dark.svg"><img src="profile/dist/cards/stack-light.svg" width="100%" alt="Tech stack: java, spring, hibernate, mysql, python, nodejs, express, mongodb, firebase, ts, js, react, vue, jquery, html, css, tailwind, docker, git, maven, postman"></picture></div>
 
-<h1>Hi 👋, I am Kalpanath Selvaraja</h1>
+<details>
+<summary><b>More GitHub stats</b></summary>
+<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://grag.rodriaum.com/graph?username=kalpanath-selvaraja&bg_color=0D1117&color=E6EDF3&line=8ED3D6&point=F0565C&area=true&hide_border=true">
+  <img src="https://grag.rodriaum.com/graph?username=kalpanath-selvaraja&bg_color=FFFFFF&color=0E1A2B&line=1E3A5F&point=F0565C&area=true&hide_border=true" alt="Contribution activity, last 31 days" width="100%">
+</picture>
+</details>
 
-<!-- Social Badges -->
-<p>
-  <a href="mailto:kalpanathofficial@gmail.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-  <a href="https://github.com/kalpanath-selvaraja?tab=followers">
-    <img src="https://img.shields.io/github/followers/kalpanath-selvaraja?style=for-the-badge&logo=github&label=Follow&color=blue" alt="GitHub Follow" />
-  </a>
-</p>
-
-</div>
-
----
-
-<!-- About -->
-## 👨‍💻 About Me
-
-Software engineering student at **IJSE (HDSE)** in Sri Lanka, building full-stack web apps and REST APIs.
-
-- 🌱 Currently learning **Project Management**
-- 🔭 Building  currently focusing on the **Agentic AI**
-- 📫 Reach me at **kalpanathofficial@gmail.com**
-
-
----
-
-<!-- Tech Stack -->
-## 🛠️ Tech Stack
-
-<p>
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
-  <img src="https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white" alt="Spring Security" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
-  <img src="https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white" alt="Maven" />
-</p>
-
----
-
-<!-- GitHub Stats -->
-## 📊 GitHub Stats
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=kalpanath-selvaraja&show_icons=true&theme=dark&hide_border=true&bg_color=0D1117&title_color=F7B500&icon_color=F7B500&text_color=C9D1D9" height="170" alt="GitHub Stats" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=kalpanath-selvaraja&layout=compact&theme=dark&hide_border=true&bg_color=0D1117&title_color=F7B500&text_color=C9D1D9" height="170" alt="Top Languages" />
-
-</div>
-
----
-
-<!-- Featured Projects -->
-## 🚀 Featured Projects
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3 align="center">📦 CODLink</h3>
-      <p align="center">
-        <a href="https://github.com/kalpanath-selvaraja/COD_Link">
-          <img src="https://img.shields.io/badge/View-Repository-181717?style=for-the-badge&logo=github&logoColor=white" />
-        </a>
-      </p>
-      <p align="center">REST API for courier parcel delivery & COD reconciliation with JWT auth and an AI chatbot.</p>
-      <p align="center">
-        <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
-        <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" />
-        <img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" />
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h3 align="center">🛒 Web POS System</h3>
-      <p align="center">
-        <a href="https://github.com/kalpanath-selvaraja/Web_POS_system">
-          <img src="https://img.shields.io/badge/View-Repository-181717?style=for-the-badge&logo=github&logoColor=white" />
-        </a>
-      </p>
-      <p align="center">Browser-based point-of-sale system for customers, items, orders & dashboard (MVC).</p>
-      <p align="center">
-        <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
-        <img src="https://img.shields.io/badge/jQuery-0769AD?style=flat-square&logo=jquery&logoColor=white" />
-        <img src="https://img.shields.io/badge/MVC-000000?style=flat-square" />
-      </p>
-    </td>
-  </tr>
-  <tr>
-	<td width="50%" valign="top">
-      <h3 align="center">🏗️ Layered Architecture</h3>
-      <p align="center">
-        <a href="https://github.com/kalpanath-selvaraja/ITS-1118--Layered-Architecture-Project">
-          <img src="https://img.shields.io/badge/View-Repository-181717?style=for-the-badge&logo=github&logoColor=white" />
-        </a>
-      </p>
-      <p align="center">JavaFX inventory management with layered architecture, MySQL & JasperReports.</p>
-      <p align="center">
-        <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
-        <img src="https://img.shields.io/badge/JavaFX-FF2D55?style=flat-square&logo=javafx&logoColor=white" />
-        <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" />
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h3 align="center">💻 CLI Stock Management</h3>
-      <p align="center">
-        <a href="https://github.com/kalpanath-selvaraja/ITS1010-CLI-Stock-Management-System">
-          <img src="https://img.shields.io/badge/View-Repository-181717?style=for-the-badge&logo=github&logoColor=white"  />
-        </a>
-      </p>
-      <p align="center">A command-line stock management system for suppliers, categories & items, built in core Java.</p>
-      <p align="center">
-        <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
-      </p>
-    </td>
-  </tr>
-</table>
-
----
-
-<!-- Footer -->
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0D1117&height=60&section=footer" width="100%" />
-
-<p><i>Thanks for visiting my profile! Feel free to explore my projects. ⭐</i></p>
-
-</div>
+<div align="center"><a href="mailto:kalpanathofficial@gmail.com"><img src="profile/dist/cards/footer.svg" width="100%" alt="Let's build something useful together."></a><a href="mailto:kalpanathofficial@gmail.com"><img src="profile/dist/cards/cta-email.svg" width="33.33%" alt="Email me"></a><a href="https://github.com/kalpanath-selvaraja"><img src="profile/dist/cards/cta-github.svg" width="33.33%" alt="GitHub"></a><a href="https://github.com/kalpanath-selvaraja?tab=repositories"><img src="profile/dist/cards/cta-portfolio.svg" width="33.33%" alt="Projects"></a></div>

@@ -1,0 +1,203 @@
+{
+  "name": "Kalpanath Selvaraja",
+  "display": ["Kalpanath", "Selvaraja"],
+  "handle": "kalpanath-selvaraja",
+  "location": "Sri Lanka",
+  "email": "kalpanathofficial@gmail.com",
+  "website": "https://github.com/kalpanath-selvaraja",
+  "linkedin": "",
+  "cv": "",
+  "availability": "Open to internships",
+  "headline": "Full-Stack, Mobile & Agentic AI",
+  "tagline": "4th-semester HDSE student, BSc (Hons) in Computer Science candidate & CAAE student at IJSE.",
+  "heroRole": "IJSE · HDSE (Sem 4) · BSc (Hons) CS · CAAE",
+  "cardsBase": "",
+  "npmUser": "",
+  "medium": "",
+  "pypi": [],
+  "maven": [],
+  "hideFromShipped": ["nexora"],
+  "languageExclude": [],
+  "now": {
+    "focus": "Full-stack web, cross-platform mobile & Agentic AI",
+    "approach": "Clean architecture, typed APIs & practical AI tooling"
+  },
+  "experience": [
+    {
+      "role": "Full-Stack & Mobile Track",
+      "company": "IJSE · HDSE (4th Sem) & BSc (Hons) CS",
+      "period": "Current Track",
+      "points": [
+        "Spring Boot, JWT, JPA/Hibernate & MySQL backends",
+        "React, React Native, Expo, TypeScript & Node.js"
+      ]
+    },
+    {
+      "role": "Agentic AI Track",
+      "company": "IJSE · Certified Agentic AI Engineer (CAAE)",
+      "period": "Active Focus",
+      "points": [
+        "AI-enabled apps, chatbots & agent workflows",
+        "Combining LLMs with full-stack engineering"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "IJSE · HDSE",
+      "program": "HDSE (4th Sem) · BSc (Hons) in Computer Science Candidate",
+      "period": "Current"
+    },
+    {
+      "school": "IJSE · CAAE",
+      "program": "Certified Agentic AI Engineer",
+      "period": "Student"
+    }
+  ],
+  "achievements": [
+    { "title": "Full-stack web development", "meta": "Spring · React" },
+    { "title": "Cross-platform mobile development", "meta": "Expo · RN" },
+    { "title": "Agentic AI engineering", "meta": "LLMs · Agents" }
+  ],
+  "lab": {
+    "kicker": "How I build",
+    "title": "From backend APIs to Agentic AI",
+    "subtitle": "End-to-end engineering across web, mobile, and intelligent workflows.",
+    "steps": [
+      { "k": "Backend", "v": "Java & Spring", "d": "JWT · JPA · MySQL" },
+      { "k": "Web", "v": "React & Node", "d": "TS · Express · Tailwind" },
+      { "k": "Mobile", "v": "Expo & RN", "d": "Firebase · Firestore" },
+      { "k": "AI", "v": "Agentic AI", "d": "Python · Gemini · CAAE" }
+    ]
+  },
+  "pillars": [
+    {
+      "group": "ops",
+      "kicker": "01 · Web",
+      "title": "Full-Stack Web",
+      "points": [
+        "REST APIs with JWT security and ORM",
+        "Responsive UIs in React, Vue & Tailwind"
+      ],
+      "tools": "Spring Boot · Node.js · Express · MySQL"
+    },
+    {
+      "group": "int",
+      "kicker": "02 · Mobile",
+      "title": "Cross-Platform Mobile",
+      "points": [
+        "Expo Router apps with TypeScript & Zod",
+        "Auth, cloud sync & local notifications"
+      ],
+      "tools": "React Native · Expo · Firebase · Firestore"
+    },
+    {
+      "group": "ai",
+      "kicker": "03 · AI",
+      "title": "Agentic AI",
+      "points": [
+        "Certified Agentic AI Engineer track",
+        "Gemini chatbot & AI-enabled workflows"
+      ],
+      "tools": "Python · Gemini AI · Docker · Git"
+    }
+  ],
+  "projects": [
+    {
+      "repo": "freshkeep-app",
+      "name": "FreshKeep",
+      "url": "https://github.com/kalpanath-selvaraja/freshkeep-app",
+      "description": "Cross-platform mobile pantry and expiration-tracking app built with Expo Router, TypeScript, Firebase & Zod.",
+      "badge": "Mobile"
+    },
+    {
+      "repo": "TuteLedger",
+      "name": "TuteLedger",
+      "backend url": "https://github.com/kalpanath-selvaraja/tuteledger-backend.git",
+      "frontend url": "https://github.com/kalpanath-selvaraja/tuteledger-frontend.git",
+      "description": "Full-stack student and class fee management web app with React, TypeScript, Tailwind CSS, Node.js & Express.",
+      "badge": "Full-Stack"
+    },
+    {
+      "repo": "COD_Link",
+      "name": "CODLink",
+      "url": "https://github.com/kalpanath-selvaraja/COD_Link",
+      "description": "Cash-on-delivery parcel network & reconciliation web app with JWT auth and Gemini AI chatbot.",
+      "badge": "Spring · AI"
+    },
+    {
+      "repo": "ITS-1118--Layered-Architecture-Project",
+      "name": "Layered Inventory",
+      "url": "https://github.com/kalpanath-selvaraja/ITS-1118--Layered-Architecture-Project",
+      "description": "Desktop inventory management system built with Java, JavaFX, MySQL & JasperReports.",
+      "badge": "JavaFX"
+    },
+    {
+      "repo": "Web_POS_system",
+      "name": "Web POS System",
+      "url": "https://github.com/kalpanath-selvaraja/Web_POS_system",
+      "description": "Browser-based MVC point-of-sale application for customers, items, and orders.",
+      "badge": "MVC"
+    }
+  ],
+  "stack": [
+    {
+      "title": "Backend & Data",
+      "group": "ops",
+      "icons": ["java", "spring", "hibernate", "mysql", "python", "nodejs", "express", "mongodb", "firebase"]
+    },
+    {
+      "title": "Web & Mobile",
+      "group": "int",
+      "icons": ["ts", "js", "react", "vue", "jquery", "html", "css", "tailwind"]
+    },
+    {
+      "title": "Tools & Delivery",
+      "group": "shipped",
+      "icons": ["docker", "git", "maven", "postman"]
+    }
+  ],
+  "socials": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "@kalpanath-selvaraja",
+      "url": "https://github.com/kalpanath-selvaraja"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "handle": "TODO: add LinkedIn",
+      "url": ""
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "handle": "kalpanathofficial@gmail.com",
+      "url": "mailto:kalpanathofficial@gmail.com"
+    }
+  ],
+  "footer": {
+    "line1": "Let's build something",
+    "line2": "useful together.",
+    "sub": "Full-stack web, cross-platform mobile, and Agentic AI.",
+    "cta": [
+      {
+        "id": "email",
+        "label": "Email me",
+        "url": "mailto:kalpanathofficial@gmail.com",
+        "primary": true
+      },
+      {
+        "id": "github",
+        "label": "GitHub",
+        "url": "https://github.com/kalpanath-selvaraja"
+      },
+      {
+        "id": "portfolio",
+        "label": "Projects",
+        "url": "https://github.com/kalpanath-selvaraja?tab=repositories"
+      }
+    ]
+  }
+}
