@@ -27,8 +27,8 @@
 
 Software engineering student at **IJSE (HDSE)** in Sri Lanka, building full-stack web apps and REST APIs.
 
-- 🌱 Currently learning **TypeScript, Node.js, and React**
-- 🔭 Building  currently focusing on the **RAD(Rapid application development)**
+- 🌱 Currently learning **Project Management**
+- 🔭 Building  currently focusing on the **Agentic AI**
 - 📫 Reach me at **kalpanathofficial@gmail.com**
 
 
